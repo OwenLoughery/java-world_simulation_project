@@ -98,7 +98,10 @@ public final class VirtualWorld extends PApplet {
     /** Called to begin each entity's behavior and/or animations when the program starts. */
     public void scheduleInitialTasks(World world, EventScheduler scheduler, ImageLibrary imageLibrary) {
         for (Entity entity : world.getEntities()) {
-            entity.scheduleTasks(scheduler, world, imageLibrary);
+            if (entity instanceof Behavior_Tasks){
+                Behavior_Tasks task_entity = (Behavior_Tasks) entity;
+                task_entity.scheduleTasks(scheduler, world, imageLibrary);
+            }
         }
     }
 

@@ -80,11 +80,11 @@ public final class World {
     }
 
     /** Returns the (optional) nearest world entity of the given kind(s) to the point.*/
-    public Optional<Entity> findNearest(Point position, List<Entity.EntityKind> kinds) {
+    public Optional<Entity> findNearest(Point position, List<Class<?>> entityTypes) {
         List<Entity> ofType = new LinkedList<>();
-        for (Entity.EntityKind kind : kinds) {
+        for (Class<?> entityType : entityTypes) {
             for (Entity entity : this.entities) {
-                if (entity.getKind() == kind) {
+                if (entityType.isInstance(entity)) {
                     ofType.add(entity);
                 }
             }
