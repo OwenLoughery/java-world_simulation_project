@@ -9,6 +9,10 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 public class ForestSpirit extends Period implements Image_Animation, Behavior_Tasks, MoveTo {
+    public static final String SPIRIT_KEY = "forestspirit";
+    public static final int SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX = 0;
+    public static final int SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX = 1;
+    public static final int SPIRIT_PARSE_PROPERTY_COUNT = 2;
 
 
 
