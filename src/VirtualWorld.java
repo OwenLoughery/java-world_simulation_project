@@ -128,6 +128,8 @@ public final class VirtualWorld extends PApplet {
             Entity entity = entityOptional.get();
             if(entity instanceof House){
                 spawnEggs(pressed);
+                world.removeEntityAt(pressed);
+                world.addEntity(new LoraxHouse("loraxhouse", pressed, imageLibrary.get("loraxhouse")));
                 world.addEntity(new Lorax("lorax", new Point(pressed.x+1, pressed.y), imageLibrary.get("lorax"), 0.5, 0.5, 0));
             }
 
