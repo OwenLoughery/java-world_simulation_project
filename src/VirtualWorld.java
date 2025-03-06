@@ -90,8 +90,10 @@ public final class VirtualWorld extends PApplet {
     public void loadWorld(String loadString, ImageLibrary imageLibrary) {
         if (worldStringIsFilePath) {
             world = WorldParser.createFromFile(loadString, imageLibrary);
+            ForestSpirit.initializeDudeList(world);
         } else {
             world = WorldParser.createFromString(loadString, imageLibrary);
+            ForestSpirit.initializeDudeList(world);
         }
     }
 

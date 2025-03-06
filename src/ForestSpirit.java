@@ -14,16 +14,29 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
     public static final int SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX = 0;
     public static final int SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX = 1;
     public static final int SPIRIT_PARSE_PROPERTY_COUNT = 2;
-    public static List<Dude> = ;
-
+    private static List<Dude> dudeList;
 
 
     public ForestSpirit(String id, Point position, List<PImage> images, double animationPeriod, double behaviorPeriod) {
         super(id, position, images, animationPeriod, behaviorPeriod);
     }
 
+    public static void initializeDudeList(World world) {
+        dudeList = world.getEntities().stream()
+                .filter(entity -> entity instanceof Dude)
+                .map(entity -> (Dude) entity)
+                .toList();
+    }
 
+    public static void removeDude(Dude dude) {
+        if (dudeList != null) {
+            dudeList.remove(dude);
+        }
+    }
 
+    public static List<Dude> getDudeList() {
+        return dudeList;
+    }
 
 
     // schedule tasks
