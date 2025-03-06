@@ -42,20 +42,13 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
             if (moveTo(world, spiritTarget.get(), scheduler)) {
                 Function<Point, Stream<Point>> potentialNeighbors = PathingStrategy.CARDINAL_NEIGHBORS;
                 Predicate<Point> canPassThrough = p -> world.inBounds(p) && (!world.isOccupied(p));
-                List<Point> ls = potentialNeighbors
+                List<Point> trapPositions = potentialNeighbors.apply(tgtPos)
                         .filter(canPassThrough)
                         .toList();
-
-
-                Trap trap = new Trap(Sapling.SAPLING_KEY + "_" + spiritTarget.get().getId(), tgtPos, imageLibrary.get(Sapling.SAPLING_KEY)); //TODO: FIX THIS PART
-                Trap trap2 = new Trap(Sapling.SAPLING_KEY + "_" + spiritTarget.get().getId(), tgtPos, imageLibrary.get(Sapling.SAPLING_KEY)); //TODO: FIX THIS PART
-                Trap trap3 = new Trap(Sapling.SAPLING_KEY + "_" + spiritTarget.get().getId(), tgtPos, imageLibrary.get(Sapling.SAPLING_KEY)); //TODO: FIX THIS PART
-                Trap trap4 = new Trap(Sapling.SAPLING_KEY + "_" + spiritTarget.get().getId(), tgtPos, imageLibrary.get(Sapling.SAPLING_KEY)); //TODO: FIX THIS PART
-
-                world.addEntity(trap);
-                world.addEntity(trap2);
-                world.addEntity(trap3);
-                world.addEntity(trap4);
+                for (Point trapPos : trapPositions) {
+                    Trap trap = new Trap(Sapling.SAPLING_KEY + "_" + spiritTarget.get().getId(), trapPos, imageLibrary.get(Sapling.SAPLING_KEY));
+                    world.addEntity(trap);
+                }
             }
         }
 
@@ -106,6 +99,4 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
 
         return searchedPath.isEmpty() ? getPosition() : searchedPath.get(0);
     }
-}
-
 }
