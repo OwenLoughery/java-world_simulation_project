@@ -61,7 +61,7 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
                     world.addEntity(superFairy);
                     superFairy.scheduleTasks(scheduler, world, imageLibrary);
                     if ((world.inBounds(tgtPosxp) && (!world.isOccupied(tgtPosxp)))) {
-                        ForestSpirit forestSpirit1 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY));
+                        ForestSpirit forestSpirit1 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), ForestSpirit.SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, ForestSpirit.SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX);
                         world.addEntity(forestSpirit1);
                         forestSpirit1.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosxm) && (!world.isOccupied(tgtPosxm)))) {
