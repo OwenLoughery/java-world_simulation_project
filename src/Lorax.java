@@ -10,6 +10,9 @@ import java.util.stream.Stream;
 
 public class Lorax extends Period implements Image_Animation, Behavior_Tasks, MoveTo {
     public static final String LORAX_KEY = "lorax";
+    public static final int LORAX_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX = 0;
+    public static final int LORAX_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX = 1;
+    public static final int LORAX_PARSE_PROPERTY_COUNT = 3;
     private int fairydust;
 
     public Lorax(String id, Point position, List<PImage> images, double animationPeriod, double behaviorPeriod, int fairydust) {

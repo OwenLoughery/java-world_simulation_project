@@ -1,6 +1,7 @@
 import processing.core.PImage;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BiPredicate;
@@ -13,12 +14,16 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
     public static final int SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX = 0;
     public static final int SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX = 1;
     public static final int SPIRIT_PARSE_PROPERTY_COUNT = 2;
+    public static List<Dude> = ;
 
 
 
     public ForestSpirit(String id, Point position, List<PImage> images, double animationPeriod, double behaviorPeriod) {
         super(id, position, images, animationPeriod, behaviorPeriod);
     }
+
+
+
 
 
     // schedule tasks

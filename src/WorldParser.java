@@ -1,5 +1,6 @@
 import java.io.*;
 import java.util.*;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /** Contains functionality for loading a world from a text file. */
@@ -75,6 +76,7 @@ public class WorldParser {
             Point position = entity.getPosition();
             world.addEntity(entity);
         }
+
 
         // Return the successfully constructed world
         return world;

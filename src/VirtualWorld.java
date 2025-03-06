@@ -128,7 +128,9 @@ public final class VirtualWorld extends PApplet {
             Entity entity = entityOptional.get();
             if(entity instanceof House){
                 spawnEggs(pressed);
-                world.addEntity(new Lorax("lorax", new Point(pressed.x+1, pressed.y), imageLibrary.get("lorax"), 0.5, 0.5, 0));
+                Lorax lorax = new Lorax(Lorax.LORAX_KEY, new Point(pressed.x+1, pressed.y), imageLibrary.get(Lorax.LORAX_KEY), Lorax.LORAX_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, Lorax.LORAX_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX, 0);
+                world.addEntity(lorax);
+                lorax.scheduleTasks(scheduler, world, imageLibrary); //TODO: FIX THIS PART
             }
 
             if (entity.log() != null) {

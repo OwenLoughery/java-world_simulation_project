@@ -9,5 +9,6 @@ public class Trap extends Entity{
     public Trap(String id, Point position, List<PImage> images) {
         super(id, position, images);
     }
+
 }
 
