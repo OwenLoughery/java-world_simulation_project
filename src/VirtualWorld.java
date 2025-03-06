@@ -126,10 +126,39 @@ public final class VirtualWorld extends PApplet {
         Optional<Entity> entityOptional = world.getOccupant(pressed);
         if (entityOptional.isPresent()) {
             Entity entity = entityOptional.get();
+            if(entity instanceof House){
+                spawnEggs(pressed);
+                world.removeEntity(EventScheduler, House);
+                world.addEntity(new Lorax("lorax", pressed, imageLibrary.get("lorax"), 0.5, 0.5  ));
+            }
 
             if (entity.log() != null) {
                 System.out.println(entity.log());
             }
+        }
+    }
+    private void spawnEggs(Point point){
+        Point right = new Point(point.x + 1, point.y);
+        if (world.inBounds(right) && !world.isOccupied(right)) {
+            world.addEntity(new Egg("egg", right, imageLibrary.get("egg"), 0.5, 0));
+        }
+
+        // Spawn egg to the left
+        Point left = new Point(point.x - 1, point.y);
+        if (world.inBounds(left) && !world.isOccupied(left)) {
+            world.addEntity(new Egg("egg", left, imageLibrary.get("egg"), 0.5, 0));
+        }
+
+        // Spawn egg to the top
+        Point up = new Point(point.x, point.y + 1);
+        if (world.inBounds(up) && world.isOccupied(up)) {
+            world.addEntity(new Egg("egg", up, imageLibrary.get("egg"), 0.5, 0));
+        }
+
+        // Spawn egg to the bottom
+        Point down = new Point(point.x, point.y - 1);
+        if (world.inBounds(down) && world.isOccupied(down)) {
+            world.addEntity(new Egg("egg", down, imageLibrary.get("egg"), 0.5, 0));
         }
     }
 

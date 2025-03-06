@@ -10,10 +10,10 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 public class SuperFairy extends Period implements Image_Animation, Behavior_Tasks, MoveTo {
-    public static final String FAIRY_KEY = "superfairy";
-    public static final int FAIRY_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX = 4;
-    public static final int FAIRY_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX = 8;
-    public static final int FAIRY_PARSE_PROPERTY_COUNT = 4;
+    public static final String SUPER_FAIRY_KEY = "superfairy";
+    public static final int SUPER_FAIRY_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX = 4;
+    public static final int SUPER_FAIRY_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX = 8;
+    public static final int SUPER_FAIRY_PARSE_PROPERTY_COUNT = 4;
 
     public SuperFairy(String id, Point position, List<PImage> images, double animationPeriod, double behaviorPeriod) {
         super(id, position, images, animationPeriod, behaviorPeriod);
@@ -36,13 +36,13 @@ public class SuperFairy extends Period implements Image_Animation, Behavior_Task
     // execute behavior
     @Override
     public void executeBehavior(World world, ImageLibrary imageLibrary, EventScheduler scheduler) {
-        Optional<Entity> fairyTarget = world.findNearest(getPosition(), new ArrayList<>(List.of(Stump.class)));
+        Optional<Entity> superfairyTarget = world.findNearest(getPosition(), new ArrayList<>(List.of(Stump.class)));
 
-        if (fairyTarget.isPresent()) {
-            Point tgtPos = fairyTarget.get().getPosition();
+        if (superfairyTarget.isPresent()) {
+            Point tgtPos = superfairyTarget.get().getPosition();
 
-            if (moveTo(world, fairyTarget.get(), scheduler)) {
-                SuperSapling superSapling = new SuperSapling(SuperSapling.SAPLING_KEY + "_" + fairyTarget.get().getId(), tgtPos, imageLibrary.get(SuperSapling.SAPLING_KEY));
+            if (moveTo(world, superfairyTarget.get(), scheduler)) {
+                SuperSapling superSapling = new SuperSapling(SuperSapling.SAPLING_KEY + "_" + superfairyTarget.get().getId(), tgtPos, imageLibrary.get(SuperSapling.SAPLING_KEY));
 
                 world.addEntity(superSapling);
                 superSapling.scheduleTasks(scheduler, world, imageLibrary);
