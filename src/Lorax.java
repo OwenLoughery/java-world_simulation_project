@@ -65,15 +65,15 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
                         world.addEntity(forestSpirit1);
                         forestSpirit1.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosxm) && (!world.isOccupied(tgtPosxm)))) {
-                        ForestSpirit forestSpirit2 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxm, imageLibrary.get(ForestSpirit.SPIRIT_KEY));
+                        ForestSpirit forestSpirit2 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), ForestSpirit.SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, ForestSpirit.SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX);
                         world.addEntity(forestSpirit2);
                         forestSpirit2.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosyp) && (!world.isOccupied(tgtPosyp)))) {
-                        ForestSpirit forestSpirit3 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosyp, imageLibrary.get(ForestSpirit.SPIRIT_KEY));
+                        ForestSpirit forestSpirit3 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), ForestSpirit.SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, ForestSpirit.SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX);
                         world.addEntity(forestSpirit3);
                         forestSpirit3.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosym) && (!world.isOccupied(tgtPosym)))) {
-                        ForestSpirit forestSpirit4 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosym, imageLibrary.get(ForestSpirit.SPIRIT_KEY));
+                        ForestSpirit forestSpirit4 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), ForestSpirit.SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, ForestSpirit.SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX);
                         world.addEntity(forestSpirit4);
                         forestSpirit4.scheduleTasks(scheduler, world, imageLibrary);
                     }
