@@ -82,6 +82,7 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
                     }
                 }
             }
+            fairydust-=2;
         }
         scheduleBehavior(scheduler, world, imageLibrary);
     } // TODO: FIX THE GET PART
