@@ -133,7 +133,7 @@ public final class VirtualWorld extends PApplet {
                 Lorax lorax = new Lorax(Lorax.LORAX_KEY, new Point(pressed.x+1, pressed.y), imageLibrary.get(Lorax.LORAX_KEY), 0.5, 0.5, 0);
                 world.addEntity(loraxHouse);
                 world.addEntity(lorax);
-                lorax.scheduleTasks(scheduler, world, imageLibrary); //TODO: FIX THIS PART
+                lorax.scheduleTasks(scheduler, world, imageLibrary);
             }
 
             if (entity.log() != null) {
