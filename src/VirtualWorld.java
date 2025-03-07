@@ -155,13 +155,13 @@ public final class VirtualWorld extends PApplet {
 
         // Spawn egg to the top
         Point up = new Point(point.x, point.y + 2);
-        if (world.inBounds(up) && world.isOccupied(up)) {
+        if (world.inBounds(up) && !world.isOccupied(up)) {
             world.addEntity(new Egg("egg", up, imageLibrary.get("egg"), 0.5, 0));
         }
 
         // Spawn egg to the bottom
         Point down = new Point(point.x, point.y - 2);
-        if (world.inBounds(down) && world.isOccupied(down)) {
+        if (world.inBounds(down) && !world.isOccupied(down)) {
             world.addEntity(new Egg("egg", down, imageLibrary.get("egg"), 0.5, 0));
         }
     }
