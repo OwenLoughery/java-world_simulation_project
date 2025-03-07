@@ -11,9 +11,6 @@ import java.util.stream.Stream;
 
 public class ForestSpirit extends Period implements Image_Animation, Behavior_Tasks, MoveTo {
     public static final String SPIRIT_KEY = "forestspirit";
-    public static final int SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX = 0;
-    public static final int SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX = 1;
-    public static final int SPIRIT_PARSE_PROPERTY_COUNT = 2;
 
 
     public ForestSpirit(String id, Point position, List<PImage> images, double animationPeriod, double behaviorPeriod) {
@@ -44,13 +41,16 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
             Point tgtPos = spiritTarget.get().getPosition();
 
             if (moveTo(world, spiritTarget.get(), scheduler)) {
+                world.removeEntityAt(tgtPos); // making spirit dude and removing dude entity
+                SpiritDude spiritdude = new SpiritDude(SpiritDude.SPIRITDUDE_KEY, tgtPos, imageLibrary.get(SpiritDude.SPIRITDUDE_KEY)); //TODO: ADD SPIRIT DUDE ANIMATION
+                world.addEntity(spiritdude);
                 Function<Point, Stream<Point>> potentialNeighbors = PathingStrategy.CARDINAL_NEIGHBORS;
                 Predicate<Point> canPassThrough = p -> world.inBounds(p) && (!world.isOccupied(p));
                 List<Point> trapPositions = potentialNeighbors.apply(tgtPos)
                         .filter(canPassThrough)
                         .toList();
-                for (Point trapPos : trapPositions) {
-                    Trap trap = new Trap(Sapling.SAPLING_KEY + "_" + spiritTarget.get().getId(), trapPos, imageLibrary.get(Sapling.SAPLING_KEY));
+                for (Point trapPos : trapPositions) { // creating traps at available neighbors of dude
+                    Trap trap = new Trap(Trap.TRAP_KEY + "_" + spiritTarget.get().getId(), trapPos, imageLibrary.get(Trap.TRAP_KEY));
                     world.addEntity(trap);
                 }
             }
@@ -71,7 +71,7 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
         scheduler.scheduleEvent(this, new Animation(this, 0), getAnimationPeriod());
     }
 
-    // Move to for fairy
+    // Move to
     @Override
     public boolean moveTo(World world, Entity target, EventScheduler scheduler) {
         if (getPosition().adjacentTo(target.getPosition())) {
@@ -86,7 +86,7 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
         }
     }
 
-    //next Position for fairy
+    //next Position
     @Override
     public Point nextPosition(World world, Point destination) {
         PathingStrategy pathingStrategy = new AStarPathingStrategy();

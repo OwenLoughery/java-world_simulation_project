@@ -44,7 +44,6 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
                     fairydust+=2;
                     scheduleBehavior(scheduler, world, imageLibrary);
                 }
-
             }
         }
         else {
@@ -58,25 +57,25 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
 
                 if (moveTo(world, loraxTarget.get(), scheduler)) {
                     SuperFairy superFairy = new SuperFairy(SuperFairy.SUPER_FAIRY_KEY + "_" + loraxTarget.get().getId(), tgtPos,
-                            imageLibrary.get(SuperFairy.SUPER_FAIRY_KEY), SuperFairy.SUPER_FAIRY_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, SuperFairy.SUPER_FAIRY_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX);
+                            imageLibrary.get(SuperFairy.SUPER_FAIRY_KEY), 0.5, 0.5);
                     //All "hatching" egg logic. Swaps egg for super fairy then adds forest spirit at position that is in bounds and not occupied
                     world.removeEntity(scheduler, loraxTarget.get());
                     world.addEntity(superFairy);
                     superFairy.scheduleTasks(scheduler, world, imageLibrary);
                     if ((world.inBounds(tgtPosxp) && (!world.isOccupied(tgtPosxp)))) {
-                        ForestSpirit forestSpirit1 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), ForestSpirit.SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, ForestSpirit.SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX);
+                        ForestSpirit forestSpirit1 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 0.5, 0.5);
                         world.addEntity(forestSpirit1);
                         forestSpirit1.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosxm) && (!world.isOccupied(tgtPosxm)))) {
-                        ForestSpirit forestSpirit2 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), ForestSpirit.SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, ForestSpirit.SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX);
+                        ForestSpirit forestSpirit2 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxm, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 0.5, 0.5);
                         world.addEntity(forestSpirit2);
                         forestSpirit2.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosyp) && (!world.isOccupied(tgtPosyp)))) {
-                        ForestSpirit forestSpirit3 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), ForestSpirit.SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, ForestSpirit.SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX);
+                        ForestSpirit forestSpirit3 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosyp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 0.5, 0.5);
                         world.addEntity(forestSpirit3);
                         forestSpirit3.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosym) && (!world.isOccupied(tgtPosym)))) {
-                        ForestSpirit forestSpirit4 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), ForestSpirit.SPIRIT_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX, ForestSpirit.SPIRIT_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX);
+                        ForestSpirit forestSpirit4 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosym, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 0.5, 0.5);
                         world.addEntity(forestSpirit4);
                         forestSpirit4.scheduleTasks(scheduler, world, imageLibrary);
                     }
