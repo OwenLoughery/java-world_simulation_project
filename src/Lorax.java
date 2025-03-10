@@ -86,7 +86,7 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
         }
 
     } // TODO: FIX THE GET PART
-
+    //push
     // update image
     @Override
     public void updateImage() {

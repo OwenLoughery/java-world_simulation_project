@@ -70,7 +70,7 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
     public void updateImage() {
         setImageIndex(getImageIndex() + 1);
     }
-
+//push
     // schedule animation
     @Override
     public void scheduleAnimation(EventScheduler scheduler, World world, ImageLibrary imageLibrary) {

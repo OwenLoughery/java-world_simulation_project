@@ -8,3 +8,4 @@ public class SpiritDude extends Entity {
         super(id, position, images);
     }
 }
+//push
