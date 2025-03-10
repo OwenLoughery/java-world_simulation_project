@@ -4,10 +4,6 @@ import java.util.List;
 
 public class SuperTree extends Period implements Behavior_Tasks, Image_Animation{
     public static final String SUPER_TREE_KEY = "supertree";
-    public static final int TREE_PARSE_PROPERTY_ANIMATION_PERIOD_INDEX = 0;
-    public static final int TREE_PARSE_PROPERTY_BEHAVIOR_PERIOD_INDEX = 1;
-    public static final int TREE_PARSE_PROPERTY_HEALTH_INDEX = 2;
-    public static final int TREE_PARSE_PROPERTY_COUNT = 3;
     public static final double TREE_RANDOM_ANIMATION_PERIOD_MIN = 0.5;
     public static final double TREE_RANDOM_ANIMATION_PERIOD_MAX = 2.0;
     public static final double TREE_RANDOM_BEHAVIOR_PERIOD_MIN = 0.01;
@@ -32,7 +28,7 @@ public class SuperTree extends Period implements Behavior_Tasks, Image_Animation
     // schedule behavior
     @Override
     public void scheduleBehavior(EventScheduler scheduler, World world, ImageLibrary imageLibrary) {
-        scheduler.scheduleEvent(this, new Behavior(this, world, imageLibrary), getBehaviorPeriod()); //TODO: FIX ONCE DONE WITH OTHER PART
+        scheduler.scheduleEvent(this, new Behavior(this, world, imageLibrary), getBehaviorPeriod());
     }
 
     // execute behavior

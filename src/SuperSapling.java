@@ -76,7 +76,7 @@ public class SuperSapling extends Period implements Transform, Behavior_Tasks, I
                     getPosition(),
                     imageLibrary.get(Tree.TREE_KEY),
                     NumberUtil.getRandomDouble(SuperTree.TREE_RANDOM_ANIMATION_PERIOD_MIN, SuperTree.TREE_RANDOM_ANIMATION_PERIOD_MAX), NumberUtil.getRandomDouble(SuperTree.TREE_RANDOM_BEHAVIOR_PERIOD_MIN, SuperTree.TREE_RANDOM_BEHAVIOR_PERIOD_MAX),
-                    1000000);
+                    1000);
 
 
             world.removeEntity(scheduler, this);

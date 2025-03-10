@@ -41,8 +41,10 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
             Point tgtPos = spiritTarget.get().getPosition();
 
             if (moveTo(world, spiritTarget.get(), scheduler)) {
-                world.removeEntityAt(tgtPos); // making spirit dude and removing dude entity
+                 // making spirit dude and removing dude entity
+                //TODO: FIGURE OUT HOW TO STOP MOVING DUDES WHEN THEY CHANGE TO USE LOG
                 SpiritDude spiritdude = new SpiritDude(SpiritDude.SPIRITDUDE_KEY, tgtPos, imageLibrary.get(SpiritDude.SPIRITDUDE_KEY)); //TODO: ADD SPIRIT DUDE ANIMATION
+                world.removeEntity(scheduler, spiritTarget.get());
                 world.addEntity(spiritdude);
                 Function<Point, Stream<Point>> potentialNeighbors = PathingStrategy.CARDINAL_NEIGHBORS;
                 Predicate<Point> canPassThrough = p -> world.inBounds(p) && (!world.isOccupied(p));
@@ -55,8 +57,12 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
                 }
             }
         }
-
         scheduleBehavior(scheduler, world, imageLibrary);
+        //TODO: SCHEDULE FOREST SPIRIT TRAPPING ANIMATION
+//        ForestSpirit spirit = new ForestSpirit(getId(), getPosition(), imageLibrary.get(ForestSpirit.SPIRIT_KEY + "_trap"), getAnimationPeriod(), getBehaviorPeriod());
+//        world.removeEntity(scheduler, this);
+//        world.addEntity(spirit);
+//        scheduleTasks(scheduler, world, imageLibrary);
     }
 
     // update image

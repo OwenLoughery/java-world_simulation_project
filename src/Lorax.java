@@ -30,7 +30,7 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
     // schedule behavior
     @Override
     public void scheduleBehavior(EventScheduler scheduler, World world, ImageLibrary imageLibrary) {
-        scheduler.scheduleEvent(this, new Behavior(this, world, imageLibrary), getBehaviorPeriod()); //TODO: FIX ONCE DONE WITH OTHER PART
+        scheduler.scheduleEvent(this, new Behavior(this, world, imageLibrary), getBehaviorPeriod());
     }
 
 
@@ -82,8 +82,9 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
                 }
             }
             fairydust-=2;
+            scheduleBehavior(scheduler, world, imageLibrary);
         }
-        scheduleBehavior(scheduler, world, imageLibrary);
+
     } // TODO: FIX THE GET PART
 
     // update image
