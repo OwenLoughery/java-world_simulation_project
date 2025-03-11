@@ -1,3 +1,4 @@
+
 import processing.core.PImage;
 
 import java.util.ArrayList;
@@ -133,4 +134,3 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
         return searchedPath.isEmpty() ? getPosition() : searchedPath.get(0);
     }
 }
-
