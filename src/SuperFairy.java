@@ -36,7 +36,7 @@ public class SuperFairy extends Period implements Image_Animation, Behavior_Task
     // execute behavior
     @Override
     public void executeBehavior(World world, ImageLibrary imageLibrary, EventScheduler scheduler) {
-        Optional<Entity> superfairyTarget = world.findNearest(getPosition(), new ArrayList<>(List.of(Stump.class)));
+        Optional<Entity> superfairyTarget = world.findNearest(getPosition(), new ArrayList<>(List.of(Tree.class)));
 
         if (superfairyTarget.isPresent()) {
             Point tgtPos = superfairyTarget.get().getPosition();

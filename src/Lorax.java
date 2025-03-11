@@ -48,7 +48,7 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
         }
         else {
             Optional<Entity> loraxTarget = world.findNearest(getPosition(), new ArrayList<>(List.of(Egg.class)));
-            if (loraxTarget.isPresent()) {
+            while (loraxTarget.isPresent()) {
                 Point tgtPos = loraxTarget.get().getPosition();
                 Point tgtPosxm = new Point(tgtPos.x + 1, tgtPos.y);
                 Point tgtPosxp = new Point(tgtPos.x - 1, tgtPos.y);
@@ -57,29 +57,30 @@ public class Lorax extends Period implements Image_Animation, Behavior_Tasks, Mo
 
                 if (moveTo(world, loraxTarget.get(), scheduler)) {
                     SuperFairy superFairy = new SuperFairy(SuperFairy.SUPER_FAIRY_KEY + "_" + loraxTarget.get().getId(), tgtPos,
-                            imageLibrary.get(SuperFairy.SUPER_FAIRY_KEY), 0.5, 0.5);
+                            imageLibrary.get(SuperFairy.SUPER_FAIRY_KEY), 1, 1);
                     //All "hatching" egg logic. Swaps egg for super fairy then adds forest spirit at position that is in bounds and not occupied
-                    world.removeEntity(scheduler, loraxTarget.get());
+                    world.removeEntityAt(tgtPos);
                     world.addEntity(superFairy);
                     superFairy.scheduleTasks(scheduler, world, imageLibrary);
                     if ((world.inBounds(tgtPosxp) && (!world.isOccupied(tgtPosxp)))) {
-                        ForestSpirit forestSpirit1 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 0.5, 0.5);
+                        ForestSpirit forestSpirit1 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 1, 1);
                         world.addEntity(forestSpirit1);
                         forestSpirit1.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosxm) && (!world.isOccupied(tgtPosxm)))) {
-                        ForestSpirit forestSpirit2 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxm, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 0.5, 0.5);
+                        ForestSpirit forestSpirit2 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosxm, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 1, 1);
                         world.addEntity(forestSpirit2);
                         forestSpirit2.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosyp) && (!world.isOccupied(tgtPosyp)))) {
-                        ForestSpirit forestSpirit3 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosyp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 0.5, 0.5);
+                        ForestSpirit forestSpirit3 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosyp, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 1, 1);
                         world.addEntity(forestSpirit3);
                         forestSpirit3.scheduleTasks(scheduler, world, imageLibrary);
                     } else if ((world.inBounds(tgtPosym) && (!world.isOccupied(tgtPosym)))) {
-                        ForestSpirit forestSpirit4 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosym, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 0.5, 0.5);
+                        ForestSpirit forestSpirit4 = new ForestSpirit(ForestSpirit.SPIRIT_KEY, tgtPosym, imageLibrary.get(ForestSpirit.SPIRIT_KEY), 1, 1);
                         world.addEntity(forestSpirit4);
                         forestSpirit4.scheduleTasks(scheduler, world, imageLibrary);
                     }
                 }
+                loraxTarget = world.findNearest(getPosition(), new ArrayList<>(List.of(Egg.class)));
             }
             fairydust-=2;
             scheduleBehavior(scheduler, world, imageLibrary);

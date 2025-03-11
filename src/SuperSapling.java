@@ -74,7 +74,7 @@ public class SuperSapling extends Period implements Transform, Behavior_Tasks, I
             SuperTree supertree = new SuperTree(
                     SuperTree.SUPER_TREE_KEY + "_" + getId(),
                     getPosition(),
-                    imageLibrary.get(Tree.TREE_KEY),
+                    imageLibrary.get(SuperTree.SUPER_TREE_KEY),
                     NumberUtil.getRandomDouble(SuperTree.TREE_RANDOM_ANIMATION_PERIOD_MIN, SuperTree.TREE_RANDOM_ANIMATION_PERIOD_MAX), NumberUtil.getRandomDouble(SuperTree.TREE_RANDOM_BEHAVIOR_PERIOD_MIN, SuperTree.TREE_RANDOM_BEHAVIOR_PERIOD_MAX),
                     1000);
 

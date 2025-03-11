@@ -46,15 +46,15 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
                 SpiritDude spiritdude = new SpiritDude(SpiritDude.SPIRITDUDE_KEY, tgtPos, imageLibrary.get(SpiritDude.SPIRITDUDE_KEY)); //TODO: ADD SPIRIT DUDE ANIMATION
                 world.removeEntity(scheduler, spiritTarget.get());
                 world.addEntity(spiritdude);
-                Function<Point, Stream<Point>> potentialNeighbors = PathingStrategy.CARDINAL_NEIGHBORS;
-                Predicate<Point> canPassThrough = p -> world.inBounds(p) && (!world.isOccupied(p));
-                List<Point> trapPositions = potentialNeighbors.apply(tgtPos)
-                        .filter(canPassThrough)
-                        .toList();
-                for (Point trapPos : trapPositions) { // creating traps at available neighbors of dude
-                    Trap trap = new Trap(Trap.TRAP_KEY + "_" + spiritTarget.get().getId(), trapPos, imageLibrary.get(Trap.TRAP_KEY));
-                    world.addEntity(trap);
-                }
+//                Function<Point, Stream<Point>> potentialNeighbors = PathingStrategy.CARDINAL_NEIGHBORS;
+//                Predicate<Point> canPassThrough = p -> world.inBounds(p) && (!world.isOccupied(p));
+//                List<Point> trapPositions = potentialNeighbors.apply(tgtPos)
+//                        .filter(canPassThrough)
+//                        .toList();
+//                for (Point trapPos : trapPositions) { // creating traps at available neighbors of dude
+//                    Trap trap = new Trap(Trap.TRAP_KEY + "_" + spiritTarget.get().getId(), trapPos, imageLibrary.get(Trap.TRAP_KEY));
+//                    world.addEntity(trap);
+//                }
             }
         }
         scheduleBehavior(scheduler, world, imageLibrary);
@@ -97,7 +97,7 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
     public Point nextPosition(World world, Point destination) {
         PathingStrategy pathingStrategy = new AStarPathingStrategy();
 
-        Predicate<Point> canPassThrough = p -> world.inBounds(p) && (!world.isOccupied(p));
+        Predicate<Point> canPassThrough = p -> world.inBounds(p);// && (!world.isOccupied(p));
 
         BiPredicate<Point, Point> withinReach = (p1, p2) ->
                 (Math.abs(p1.x - p2.x) == 1 && p1.y == p2.y) ||
