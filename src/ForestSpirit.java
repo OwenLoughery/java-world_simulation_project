@@ -36,7 +36,6 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
     @Override
     public void executeBehavior(World world, ImageLibrary imageLibrary, EventScheduler scheduler) {
         Optional<Entity> spiritTarget = world.findNearest(getPosition(), new ArrayList<>(List.of(Dude.class)));
-
         if (spiritTarget.isPresent()) {
             Point tgtPos = spiritTarget.get().getPosition();
 
@@ -95,9 +94,11 @@ public class ForestSpirit extends Period implements Image_Animation, Behavior_Ta
     //next Position
     @Override
     public Point nextPosition(World world, Point destination) {
+
         PathingStrategy pathingStrategy = new AStarPathingStrategy();
 
-        Predicate<Point> canPassThrough = p -> world.inBounds(p);// && (!world.isOccupied(p));
+        Predicate<Point> canPassThrough = p -> world.inBounds(p) &&
+                (!world.isOccupied(p) || world.getOccupant(p).filter(e -> e instanceof Water).isPresent());
 
         BiPredicate<Point, Point> withinReach = (p1, p2) ->
                 (Math.abs(p1.x - p2.x) == 1 && p1.y == p2.y) ||
