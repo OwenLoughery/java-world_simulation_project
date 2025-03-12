@@ -128,6 +128,7 @@ public final class VirtualWorld extends PApplet {
             Entity entity = entityOptional.get();
             if(entity instanceof House){
                 spawnEggs(pressed);
+                spawnBackground(pressed);
                 world.removeEntityAt(pressed);
                 LoraxHouse loraxHouse = new LoraxHouse(LoraxHouse.LORAX_HOUSE_KEY, pressed, imageLibrary.get(LoraxHouse.LORAX_HOUSE_KEY));
                 Lorax lorax = new Lorax(Lorax.LORAX_KEY, new Point(pressed.x+1, pressed.y), imageLibrary.get(Lorax.LORAX_KEY), 1, 1, 0);
@@ -165,6 +166,23 @@ public final class VirtualWorld extends PApplet {
             world.addEntity(new Egg("egg", down, imageLibrary.get("egg"), 0.5, 0));
         }
     }
+    private void spawnBackground(Point point){
+        Background background = new Background("overgrown", imageLibrary.get("overgrown"),0);
+        world.setBackgroundCell(point, background);
+        world.setBackgroundCell(new Point(point.x+1, point.y), background);
+        world.setBackgroundCell(new Point(point.x-1, point.y), background);
+        world.setBackgroundCell(new Point(point.x, point.y+1), background);
+        world.setBackgroundCell(new Point(point.x, point.y-1), background);
+        world.setBackgroundCell(new Point(point.x+1, point.y+1), background);
+        world.setBackgroundCell(new Point(point.x+1, point.y-1), background);
+        world.setBackgroundCell(new Point(point.x-1, point.y+1), background);
+        world.setBackgroundCell(new Point(point.x-1, point.y-1), background);
+        world.setBackgroundCell(new Point(point.x+2, point.y), background);
+        world.setBackgroundCell(new Point(point.x-2, point.y), background);
+        world.setBackgroundCell(new Point(point.x, point.y+2), background);
+        world.setBackgroundCell(new Point(point.x, point.y-2), background);
+    }
+
 
     /** Converts mouse position to world position. */
     private Point mouseToPoint() {
